@@ -36,7 +36,7 @@
     "directory": "packages/integrations/shared"
   },
   "dependencies": {
-    "agentdb": "^1.6.1"
+    "agentdb": "^3.10.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
