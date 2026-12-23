@@ -176,7 +176,7 @@
     "@supabase/supabase-js": "^2.78.0",
     "@huggingface/transformers": "^3.8.1",
     "agentdb": "3.0.0-alpha.20",
-    "axios": "^1.12.2",
+    "axios": "^1.21.0",
     "dotenv": "^16.4.5",
     "express": "^5.1.0",
     "fastmcp": "^3.19.0",
