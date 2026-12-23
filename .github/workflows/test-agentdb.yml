@@ -14,7 +14,7 @@ on:
 jobs:
   test-browser-bundle:
     name: Test Browser Bundle
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     strategy:
       matrix:
@@ -89,7 +89,7 @@ jobs:
 
   test-coverage:
     name: Test Coverage Report
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: test-browser-bundle
 
     steps:
@@ -155,7 +155,7 @@ jobs:
 
   regression-check:
     name: Regression Detection
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout code
@@ -214,7 +214,7 @@ jobs:
 
   browser-compatibility:
     name: Browser Compatibility Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: test-browser-bundle
 
     steps:
@@ -294,7 +294,7 @@ jobs:
 
   publish-check:
     name: Pre-Publish Verification
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [test-browser-bundle, regression-check, browser-compatibility]
     if: github.ref == 'refs/heads/main'
 

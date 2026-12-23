@@ -23,7 +23,7 @@ defaults:
 jobs:
   governance:
     name: Governance and Type Safety
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
 
   compatibility:
     name: Node ${{ matrix.node-version }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -57,7 +57,7 @@ jobs:
   package:
     name: Build and Package
     needs: governance
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
     name: Quality Gate
     if: always()
     needs: [governance, compatibility, package]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: .

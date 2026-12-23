@@ -11,7 +11,7 @@ on:
 jobs:
   benchmark:
     name: Run Performance Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
 
     strategy:
@@ -170,7 +170,7 @@ jobs:
 
   performance-tracking:
     name: Track Performance Trends
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: benchmark
     if: github.ref == 'refs/heads/main'
 
