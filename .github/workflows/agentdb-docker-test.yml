@@ -20,7 +20,7 @@ jobs:
   # =============================================================================
   docker-test:
     name: Docker Build & Test Suite
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
 
     steps:
@@ -74,7 +74,7 @@ jobs:
   # =============================================================================
   docker-compose-test:
     name: Docker Compose Validation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
 
     steps:
@@ -95,7 +95,7 @@ jobs:
   # =============================================================================
   multi-platform:
     name: Multi-Platform Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -125,7 +125,7 @@ jobs:
   # =============================================================================
   npm-publish-test:
     name: NPM Publish Dry Run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [docker-test]
     timeout-minutes: 15
 
@@ -175,7 +175,7 @@ jobs:
   # =============================================================================
   benchmarks:
     name: Run Benchmarks
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [docker-test]
     timeout-minutes: 20
     if: github.event_name == 'push'
